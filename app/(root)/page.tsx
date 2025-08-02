@@ -1,3 +1,4 @@
+import HomeFilter from "@/components/filters/HomeFilter";
 import LocalSearch from "@/components/search/LocalSearch";
 import { Button } from "@/components/ui/button";
 import ROUTES from "@/constants/routes";
@@ -31,11 +32,11 @@ const questions = [
     tags: [
       {
         _id: "1",
-        name: "React",
+        name: "Node.js",
       },
       {
         _id: "2",
-        name: "Next.js",
+        name: "JavaScript",
       },
     ],
     author: { _id: "1", name: "John Doe" },
@@ -51,11 +52,22 @@ interface SearchParams {
 }
 
 const Home = async ({ searchParams }: SearchParams) => {
-  const { query = "" } = await searchParams;
+  const { query = "", filter = "" } = await searchParams;
 
-  const filteredQuestions = questions.filter((question) =>
-    question.title.toLowerCase().includes(query?.toLowerCase())
-  );
+  const filteredQuestions = questions.filter((question) => {
+    const matchesQuery = question.title
+      .toLowerCase()
+      .includes(query?.toLowerCase());
+
+    const matchesFilter = filter
+      ? question.tags[0].name.toLowerCase() === filter.toLowerCase()
+      : true;
+    // question.tags.some(
+    //   (tag) => tag.name.toLowerCase() === filter.toLowerCase()
+    // );
+
+    return matchesQuery && matchesFilter;
+  });
 
   return (
     <>
@@ -76,7 +88,7 @@ const Home = async ({ searchParams }: SearchParams) => {
           otherClasses="flex-1"
         />
       </section>
-      {/* HomeFilter */}
+      <HomeFilter />
       <div className="mt-10 flex w-full flex-col gap-6">
         {filteredQuestions.map((question) => (
           <h1 key={question._id}>{question.title}</h1>
