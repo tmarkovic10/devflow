@@ -25,6 +25,7 @@ const QuestionSchema = new Schema<IQuestion>(
   { timestamps: true }
 );
 
-const Question = models?.account || model<IQuestion>("Model", QuestionSchema);
+const Question =
+  models?.Question || model<IQuestion>("Question", QuestionSchema);
 
 export default Question;
