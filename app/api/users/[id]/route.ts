@@ -71,7 +71,7 @@ export async function PUT(
 
     const body = await request.json();
 
-    const validatedData = UserSchema.safeParse(body);
+    const validatedData = UserSchema.partial().safeParse(body);
 
     if (!validatedData.success) {
       throw new ValidationError(
