@@ -58,3 +58,16 @@ export const AskQuestionSchema = z.object({
       .max(30, { message: "Tag cannot exceed 30 characters." })
   ),
 });
+
+export const UserSchema = z.object({
+  name: z.string().min(1, { message: "Name is required" }),
+  username: z
+    .string()
+    .min(3, { message: "Username must be at least 3 characters long." }),
+  email: z.email({ message: "Please provide a valid email address." }),
+  bio: z.string().optional(),
+  image: z.url().optional(),
+  location: z.string().optional(),
+  portfolio: z.url({ message: "Please provide a valid URL." }).optional(),
+  reputation: z.number().optional(),
+});
