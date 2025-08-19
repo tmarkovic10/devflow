@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { RequestError, ValidationError } from "../http-errors";
-import { ZodError } from "zod";
+import z, { ZodError } from "zod";
 import logger from "../logger";
 
 export type ResponseType = "api" | "server";
@@ -43,7 +43,7 @@ const handleError = (error: unknown, responseType: ResponseType = "server") => {
 
   if (error instanceof ZodError) {
     const validationError = new ValidationError(
-      error.flatten().fieldErrors as Record<string, string[]>
+      z.flattenError(error).fieldErrors as Record<string, string[]>
     );
 
     logger.error(

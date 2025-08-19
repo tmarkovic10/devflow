@@ -8,6 +8,7 @@ import handleError from "@/lib/handlers/error";
 import { ValidationError } from "@/lib/http-errors";
 import dbConnect from "@/lib/mongoose";
 import { SignInWithOAuthSchema } from "@/lib/validations";
+import z from "zod";
 
 export async function POST(request: Request) {
   const { provider, providerAccountId, user } = await request.json();
@@ -25,7 +26,9 @@ export async function POST(request: Request) {
     });
 
     if (!validatedData.success)
-      throw new ValidationError(validatedData.error.flatten().fieldErrors);
+      throw new ValidationError(
+        z.flattenError(validatedData.error).fieldErrors
+      );
 
     const { name, username, email, image } = user;
 
