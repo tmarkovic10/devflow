@@ -1,10 +1,11 @@
 "use server";
 
-import { ZodSchema } from "zod/v3";
-import { UnauthorizedError, ValidationError } from "../http-errors";
-import z, { ZodError } from "zod";
 import { Session } from "next-auth";
+import z, { ZodError, ZodSchema } from "zod";
+
 import { auth } from "@/auth";
+
+import { UnauthorizedError, ValidationError } from "../http-errors";
 import dbConnect from "../mongoose";
 
 type ActionOptions<T> = {
@@ -18,7 +19,11 @@ type ActionOptions<T> = {
 // 3. Connecting to the database.
 // 4. Returning the params and session.
 
-async function action<T>({ params, schema, authorize }: ActionOptions<T>) {
+async function action<T>({
+  params,
+  schema,
+  authorize = false,
+}: ActionOptions<T>) {
   if (schema && params) {
     try {
       schema.parse(params);
@@ -45,10 +50,7 @@ async function action<T>({ params, schema, authorize }: ActionOptions<T>) {
 
   await dbConnect();
 
-  return {
-    params,
-    session,
-  };
+  return { params, session };
 }
 
 export default action;
